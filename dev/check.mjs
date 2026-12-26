@@ -1,0 +1,12 @@
+// node dev/check.mjs <модуль> [detail]  — быстрая проверка без браузера: время, треугольники, габариты, выход за кожу, NaN, вывернутые/открытые сетки, непокрытые ID
+import { makeCtx } from '../src/ctx.js'; import { bodySDF } from '../src/landmarks.js'; import { IDS } from '../src/ids.js';
+const [, , mod, detail] = process.argv, M = await import(`../src/${mod}.js`), steps = [], t0 = performance.now(), c = makeCtx(l => steps.push([l, performance.now()]));
+await (detail ? M.buildDetail(c, detail) : M.build(c)); const ms = performance.now() - t0; let T = 0;
+for (const it of c.items) {
+  const g = it.geometry, p = g.attributes.position, n = g.attributes.normal, I = g.index?.array, mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]; let out = 0, worst = -9, nan = 0, inv = 0; const tris = (I ? I.length : p.count) / 3; T += tris;
+  for (let i = 0; i < p.count; i++) { const v = [p.getX(i), p.getY(i), p.getZ(i)]; if (!v.every(Number.isFinite) || !Number.isFinite(n.getX(i))) { nan++; continue; } for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], v[k]); mx[k] = Math.max(mx[k], v[k]); } if (!detail && i % 7 === 0) { const d = bodySDF(...v); if (d > 0) out++; if (d > worst) worst = d; } }
+  if (I) for (let t = 0; t < I.length; t += 21) { const [a, b, d] = [I[t], I[t + 1], I[t + 2]], e = [0, 1, 2].map(k => p.array[b * 3 + k] - p.array[a * 3 + k]), f = [0, 1, 2].map(k => p.array[d * 3 + k] - p.array[a * 3 + k]); if ((e[1] * f[2] - e[2] * f[1]) * n.array[a * 3] + (e[2] * f[0] - e[0] * f[2]) * n.array[a * 3 + 1] + (e[0] * f[1] - e[1] * f[0]) * n.array[a * 3 + 2] < 0) inv++; }
+  console.log(`${it.id}${it.side ? ':' + it.side : ''}${it.part ? ' #' + it.part : ''}`.padEnd(34), String(tris | 0).padStart(7), 'x', mn[0].toFixed(1), mx[0].toFixed(1), 'y', mn[1].toFixed(1), mx[1].toFixed(1), 'z', mn[2].toFixed(1), mx[2].toFixed(1), out ? `ЗА КОЖЕЙ ${out} (макс +${worst.toFixed(2)})` : '', nan ? 'NaN ' + nan : '', inv > tris / 7 * 0.05 ? 'ВЫВЕРНУТО ' + inv : '');
+}
+const ids = new Set(c.items.map(i => i.id)); console.log('ИТОГО', T | 0, 'треугольников,', c.items.length, 'мешей,', ms | 0, 'мс;', 'потоков', c.flows.length); let p = t0; console.log(steps.map(([l, t], i) => { const e = steps[i + 1]?.[1] ?? t0 + ms; return `${l}: ${(e - t) | 0}мс`; }).join(' | '));
+if (detail) console.log('НЕ ПОКРЫТЫ:', Object.keys(IDS).filter(i => IDS[i].parent === detail && !ids.has(i)).join(', ') || '—');

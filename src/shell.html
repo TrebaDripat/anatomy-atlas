@@ -1,0 +1,42 @@
+<div id="stage" aria-label="Трёхмерная модель. Левая кнопка — вращение, колесо — масштаб, правая — сдвиг."></div>
+<div id="pins" aria-hidden="true"><svg></svg></div>
+<div id="fade"></div>
+<div id="top">
+  <button class="panel mob" id="menu" aria-label="Слои и инструменты"><svg class="i"><use href="#i-layers"/></svg></button>
+  <button class="panel" id="back" hidden><svg class="i"><use href="#i-back"/></svg><span>Назад ко всему телу</span></button>
+  <div id="search">
+    <label class="panel"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Найти структуру: сердце, ren, клубочек…" aria-label="Поиск по русским и латинским названиям" aria-controls="hits"><kbd>/</kbd></label>
+    <div id="hits" class="panel scroll" role="listbox" hidden></div>
+  </div>
+</div>
+<aside id="left" class="panel" aria-label="Слои и инструменты препарирования">
+  <div class="brand"><svg class="mark" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="13" cy="4.6" r="3.4"/><path d="M13 9v15M7.4 12.2C9 10.8 11 10.6 13 10.6s4 .2 5.6 1.6M6.6 16c1.9-1.3 4-1.6 6.4-1.6s4.5 .3 6.4 1.6M8 19.7c1.5-1 3-1.3 5-1.3s3.5 .3 5 1.3M8.5 28.5c0-3 2-4.5 4.5-4.5s4.5 1.5 4.5 4.5"/></svg><div><h1 id="ttl">3D Атлас анатомии человека</h1><p id="ttl2"></p></div></div>
+  <div class="scroll" style="flex:1">
+    <section class="sec" id="layers"><h2>Слои организма</h2><div class="presets"></div><div class="rows"></div></section>
+    <section class="sec" id="parts" hidden><h2>Структуры разреза <button class="btn" id="showall">Показать все</button></h2><div class="rows"></div></section>
+    <section class="sec" id="tools"><h2>Препарирование</h2>
+      <div class="seg" id="axis" role="group" aria-label="Плоскость сечения"></div>
+      <div class="field" id="depthf"><div class="row"><span id="axname">Глубина среза</span><output id="axpos"></output></div><input type="range" id="depth" min="0" max="1000" value="500" aria-label="Глубина среза"></div>
+      <div class="field"><div class="row"><span>Разнесённый вид</span><output id="expv">0 %</output></div><input type="range" id="explode" min="0" max="100" value="0" aria-label="Разнесённый вид"></div>
+      <div class="toggles" id="tgl"></div>
+    </section>
+  </div>
+</aside>
+<aside id="right" class="panel" aria-label="Описание структуры"><header></header><div id="card" class="scroll" tabindex="-1"></div></aside>
+<nav id="views" class="panel" aria-label="Быстрые ракурсы"></nav>
+<div id="hud"></div>
+<div id="tip" class="panel" role="tooltip"></div>
+<div id="toast" class="panel" role="status"></div>
+<div id="busy" class="panel" hidden><span></span><div class="bar"><i></i></div></div>
+<div id="load"><div class="bx"><h2>3D Атлас анатомии человека</h2><p>Модель строится прямо в браузере: кости, мышцы, сосуды и органы.</p><div class="bar"><i></i></div><div class="st"><span></span><span></span></div><div class="err" hidden></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></symbol>
+<symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3m4-4.5L2.5 8 7 12.5"/></symbol>
+<symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.7 8 3.7 14.5 8 14.5 8 12 12.3 8 12.3 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="1.9" fill="currentColor"/></symbol>
+<symbol id="i-off" viewBox="0 0 16 16"><path d="M1.5 8S4 3.7 8 3.7 14.5 8 14.5 8 12 12.3 8 12.3 1.5 8 1.5 8ZM3 13 13 3"/></symbol>
+<symbol id="i-next" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 16 16"><path d="m8 2 6 3.2L8 8.4 2 5.2 8 2Zm-6 6.2 6 3.2 6-3.2M2 11l6 3.2L14 11"/></symbol>
+<symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5"/><path d="M8 1.5v3m0 7v3M1.5 8h3m7 0h3"/></symbol>
+<symbol id="i-cut" viewBox="0 0 16 16"><path d="M2 8h12M4 4.5c1-1.5 2.5-2 4-2s3 .5 4 2M4 11.5c1 1.5 2.5 2 4 2s3-.5 4-2"/></symbol>
+</defs></svg>
